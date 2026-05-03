@@ -1,0 +1,45 @@
+{
+  "name": "taskflow-devops-pipeline",
+  "version": "1.0.0",
+  "description": "TaskFlow API - a backend REST API microservice for Jenkins DevOps pipeline demonstration.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "build": "node scripts/verify-build.js",
+    "test": "jest --runInBand --coverage --ci --reporters=default --reporters=jest-junit",
+    "security:audit": "snyk test --severity-threshold=high",
+    "docker:build": "docker build -t taskflow-api:local .",
+    "security:container": "snyk container test taskflow-api:local --severity-threshold=high"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "helmet": "^7.1.0",
+    "morgan": "^1.10.0",
+    "prom-client": "^15.1.3",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "jest-junit": "^16.0.0",
+    "nodemon": "^3.1.0",
+    "supertest": "^6.3.4"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "collectCoverageFrom": ["src/**/*.js"],
+    "coverageThreshold": {
+      "global": {
+        "branches": 65,
+        "functions": 75,
+        "lines": 80,
+        "statements": 80
+      }
+    }
+  },
+  "jest-junit": {
+    "outputDirectory": ".",
+    "outputName": "junit.xml"
+  }
+}

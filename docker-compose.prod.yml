@@ -1,0 +1,10 @@
+services:
+  taskflow-prod:
+    image: taskflow-api:${BUILD_VERSION:-local}
+    container_name: taskflow-prod
+    ports:
+      - "3002:3000"
+    environment:
+      - APP_VERSION=${BUILD_VERSION:-local}
+      - NODE_ENV=production
+    restart: unless-stopped

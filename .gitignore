@@ -1,0 +1,8 @@
+node_modules/
+coverage/
+artifacts/
+.env
+.scannerwork/
+.sonarqube/
+*.log
+junit.xml
